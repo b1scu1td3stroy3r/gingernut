@@ -1,0 +1,13 @@
+{
+  "alice": {
+    "headers": { "Cookie": "session=alice" },
+    "canary": "alice@corp.example"
+  },
+  "bob": {
+    "headers": { "Cookie": "session=bob" },
+    "canary": "bob@corp.example"
+  },
+  "anonymous": {
+    "anonymous": true
+  }
+}

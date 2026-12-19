@@ -1,0 +1,5 @@
+[
+  { "method": "GET", "url": "http://127.0.0.1:8070/api/notes/1001", "headers": { "Cookie": "session=alice" } },
+  { "method": "GET", "url": "http://127.0.0.1:8070/api/profile", "headers": { "Cookie": "session=alice" } },
+  { "method": "GET", "url": "http://127.0.0.1:8070/admin/stats", "headers": { "Cookie": "session=alice" } }
+]

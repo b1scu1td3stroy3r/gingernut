@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gingernut-authz"
+description = "Differential authorisation tester: replay one user's requests as another and catch BOLA/IDOR/BFLA. Canary-confirmed findings, SARIF for CI."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Terry White" }]
+requires-python = ">=3.10"
+dependencies = []
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/b1scu1td3stroy3r/gingernut"
+
+[project.scripts]
+gingernut = "gingernut.cli:main"
+
+[tool.setuptools]
+packages = ["gingernut"]
+
+[tool.setuptools.dynamic]
+version = { attr = "gingernut.__version__" }
