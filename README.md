@@ -17,15 +17,15 @@ as a different user**, then check whether the second user got the first's data.
 That's gingernut.
 
 ```
-$ gingernut --har alice.har --profiles ids.json --scope api.target.com
+$ gingernut --har alice.har --profiles ids.json --scope api.example.com
 
 [HIGH] BOLA · CONFIRMED  (as bob)
-  GET https://api.target.com/api/notes/1001
+  GET https://api.example.com/api/notes/1001
   owner 200 -> replay 200
   bob received the owner's canary 'alice@corp.example' in a 200 response — reading alice's object.
   object refs: path segment '1001' (numeric)
   repro:
-    curl -i -X GET https://api.target.com/api/notes/1001 \
+    curl -i -X GET https://api.example.com/api/notes/1001 \
          -H 'Cookie: session=bob'
 ```
 
@@ -79,9 +79,9 @@ Needs Python 3.10+.
 3. **Run it**, naming the hosts you're allowed to hit:
 
    ```bash
-   gingernut --har alice.har --profiles ids.json --scope api.target.com
-   gingernut --har alice.har --profiles ids.json --scope target.com --json
-   gingernut --har alice.har --profiles ids.json --scope target.com \
+   gingernut --har alice.har --profiles ids.json --scope api.example.com
+   gingernut --har alice.har --profiles ids.json --scope example.com --json
+   gingernut --har alice.har --profiles ids.json --scope example.com \
              --include-writes --fail-on high --sarif > authz.sarif
    ```
 
